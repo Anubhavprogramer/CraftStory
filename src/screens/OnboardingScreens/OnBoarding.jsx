@@ -10,8 +10,8 @@ class onBoarding extends Component {
 
   render() {
     return (
-      <View>
-        <Text> onBoarding </Text>
+      <View className="flex-1 justify-center items-center bg-c">
+        <Text>On Boarding</Text>
       </View>
     );
   }
