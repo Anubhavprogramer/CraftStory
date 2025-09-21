@@ -1,5 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import Colors from '../../Controlers/Colors';
+import Variables from '../../Controlers/Variables';
 
 const OnboardingScreen = () => {
   return (
@@ -23,7 +25,7 @@ const OnboardingScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#868B74', // This is an approximate color
+    backgroundColor: Colors.primaryBackground, // This is an approximate color
     alignItems: 'center',
     paddingHorizontal: 30,
     justifyContent: 'space-between',
@@ -31,13 +33,13 @@ const styles = StyleSheet.create({
   },
   title: {
     color: 'white',
-    fontSize: 48,
+    fontSize: Variables.FONT_SIZE_TITLE, // 48
     fontWeight: 'bold',
     fontFamily: 'serif', // You'd need to use a custom font to get this exact look
   },
   subtitle: {
     color: 'white',
-    fontSize: 16,
+    fontSize: Variables.FONT_SIZE_SUBTITLE, // 18
     fontFamily: 'serif',
     marginTop: 5,
   },
@@ -49,19 +51,19 @@ const styles = StyleSheet.create({
   },
   bodyText: {
     color: 'white',
-    fontSize: 24,
+    fontSize: Variables.FONT_SIZE_BODY, // 14
     textAlign: 'center',
     lineHeight: 36,
   },
   button: {
-    backgroundColor: '#6C6E61', // An approximation of the button color
+    backgroundColor: Colors.buttonBackground, // An approximation of the button color
     paddingVertical: 15,
-    paddingHorizontal: 60,
-    borderRadius: 10,
+    paddingHorizontal: 20,
+    borderRadius: Variables.CORNER_RADIUS, // 10
   },
   buttonText: {
-    color: 'white',
-    fontSize: 18,
+    color: Colors.primaryText,
+    fontSize: Variables.FONT_SIZE_BUTTON,
   },
 });
 

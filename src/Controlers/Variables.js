@@ -1,0 +1,9 @@
+const Constants = {
+    CORNER_RADIUS: 10,
+    PADDING: 15,
+    MARGIN: 15,
+    FONT_SIZE_TITLE: 48,
+    FONT_SIZE_SUBTITLE: 18,
+    FONT_SIZE_BODY: 14,
+    FONT_SIZE_BUTTON: 20,
+}
