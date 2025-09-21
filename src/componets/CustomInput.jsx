@@ -1,21 +1,35 @@
 import React from "react";
-import { View, Text, StyleSheet, TextInput, Image, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, TextInput } from "react-native";
 import Colors from "../Controlers/Colors";
-import Variables from "../Controlers/Variables";
 
-const CustomInput = ({ label, placeholder, ...props }) => {
+const CustomInput = ({ 
+  label, 
+  placeholder, 
+  multiline = false, 
+  numberOfLines = 1,
+  height,
+  ...props 
+}) => {
   return (
     <View style={styles.inputContainer}>
-      <Text style={styles.inputLabel}>{label}</Text>
+      {label && <Text style={styles.inputLabel}>{label}</Text>}
       <TextInput
-        style={styles.input}
+        style={[
+          styles.input,
+          multiline && styles.multilineInput,
+          height && { height }
+        ]}
         placeholder={placeholder}
         placeholderTextColor={Colors.placeholderText}
+        multiline={multiline}
+        numberOfLines={numberOfLines}
+        textAlignVertical={multiline ? "top" : "center"}
         {...props}
       />
     </View>
   );
 };
+
 const styles = StyleSheet.create({
   inputContainer: {
     width: '100%',
@@ -24,8 +38,9 @@ const styles = StyleSheet.create({
   inputLabel: {
     color: Colors.primaryText,
     fontSize: 16,
-    marginBottom: 5,
+    marginBottom: 8,
     alignSelf: 'flex-start',
+    fontWeight: '500',
   },
   input: {
     width: '100%',
@@ -35,6 +50,12 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     fontSize: 16,
     color: 'black',
+    borderWidth: 1,
+    borderColor: 'transparent',
+  },
+  multilineInput: {
+    minHeight: 100,
+    paddingTop: 15,
   },
 });
 
